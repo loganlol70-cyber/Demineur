@@ -28,8 +28,12 @@
         /// </summary>
         private void InitializeComponent()
         {
+            components = new System.ComponentModel.Container();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             grillePanel = new Panel();
             label1 = new Label();
+            imageList1 = new ImageList(components);
+            label2 = new Label();
             SuspendLayout();
             // 
             // grillePanel
@@ -49,11 +53,40 @@
             label1.TabIndex = 1;
             label1.Text = "label1";
             // 
+            // imageList1
+            // 
+            imageList1.ColorDepth = ColorDepth.Depth32Bit;
+            imageList1.ImageStream = (ImageListStreamer)resources.GetObject("imageList1.ImageStream");
+            imageList1.TransparentColor = Color.Transparent;
+            imageList1.Images.SetKeyName(0, "1.png");
+            imageList1.Images.SetKeyName(1, "2.png");
+            imageList1.Images.SetKeyName(2, "3.png");
+            imageList1.Images.SetKeyName(3, "4.png");
+            imageList1.Images.SetKeyName(4, "5.png");
+            imageList1.Images.SetKeyName(5, "6.png");
+            imageList1.Images.SetKeyName(6, "7.png");
+            imageList1.Images.SetKeyName(7, "8.png");
+            imageList1.Images.SetKeyName(8, "cachee.png");
+            imageList1.Images.SetKeyName(9, "drapeau.png");
+            imageList1.Images.SetKeyName(10, "mine.png");
+            imageList1.Images.SetKeyName(11, "mineExplosee.png");
+            imageList1.Images.SetKeyName(12, "vide.png");
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(490, 92);
+            label2.Name = "label2";
+            label2.Size = new Size(61, 20);
+            label2.TabIndex = 2;
+            label2.Text = "Score: 0";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(grillePanel);
             Name = "Form1";
@@ -66,5 +99,7 @@
 
         private Panel grillePanel;
         private Label label1;
+        private ImageList imageList1;
+        private Label label2;
     }
 }
