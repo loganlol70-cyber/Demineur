@@ -29,28 +29,42 @@
         private void InitializeComponent()
         {
             grillePanel = new Panel();
+            label1 = new Label();
             SuspendLayout();
             // 
             // grillePanel
             // 
+            grillePanel.BorderStyle = BorderStyle.FixedSingle;
             grillePanel.Location = new Point(21, 19);
             grillePanel.Name = "grillePanel";
             grillePanel.Size = new Size(400, 400);
             grillePanel.TabIndex = 0;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(490, 40);
+            label1.Name = "label1";
+            label1.Size = new Size(50, 20);
+            label1.TabIndex = 1;
+            label1.Text = "label1";
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label1);
             Controls.Add(grillePanel);
             Name = "Form1";
             Text = "Form1";
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
         private Panel grillePanel;
+        private Label label1;
     }
 }

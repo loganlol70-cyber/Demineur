@@ -37,7 +37,7 @@ namespace Demineur
 
                     nouvelleCase.BorderStyle = BorderStyle.FixedSingle;
                     nouvelleCase.SizeMode = PictureBoxSizeMode.StretchImage;
-
+                    nouvelleCase.Click += new EventHandler(ClicCase);
                     nouvelleCase.Tag = ligne + "," + colonne;
 
                     grillePanel.Controls.Add(nouvelleCase);
@@ -45,6 +45,16 @@ namespace Demineur
                     casesPictureBox[ligne, colonne] = nouvelleCase;
                 }
             }
+        }
+
+        private void ClicCase(Object sender, EventArgs e)
+        {
+            PictureBox caseClickee = (PictureBox)sender;
+            string[] coordonnees = caseClickee.Tag.ToString().Split(',');
+            int ligne = int.Parse(coordonnees[0]);
+            int colonne = int.Parse(coordonnees[1]);
+            label1.Text = $"Clic sur la case : ({ligne}, {colonne})";
+            // Logique pour gérer le clic sur une case
         }
     }
 }
