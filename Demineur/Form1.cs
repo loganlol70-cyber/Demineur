@@ -2,26 +2,12 @@ namespace Demineur
 {
     public partial class Form1 : Form
     {
-        enum EtatCase
-        {
-            Cachee,
-            Revelee,
-            Drapeau
-        }
-
         int score = 0;
-
-        EtatCase[,] etats = new EtatCase[10, 10];
-
-        bool[,] mines = new bool[10, 10];
-
-        PictureBox[,] casesPictureBox = new PictureBox[10, 10];
         Random random = new Random();
-
         public Form1()
         {
             InitializeComponent();
-
+            UpdateTimer_Tick();
             CreerGrille();
         }
         private void CreerGrille()
@@ -30,7 +16,7 @@ namespace Demineur
             {
                 for (int colonne = 0; colonne < 10; colonne++)
                 {
-                    int num = random.Next(0, 5);
+                    int num = random.Next(0, 2);
                     PictureBox nouvelleCase = new PictureBox();
 
                     nouvelleCase.Width = 40;
@@ -47,36 +33,56 @@ namespace Demineur
                     if (num == 0)
                     {
                         nouvelleCase.Tag = "mine"; 
+              
                     }
                     else if (num == 1)
                     {
-                        nouvelleCase.Tag = "vide"; 
+                        nouvelleCase.Tag = "vide";
+                   
                     }
                     grillePanel.Controls.Add(nouvelleCase);
-
-                    casesPictureBox[ligne, colonne] = nouvelleCase;
                 }
             }
+        }
+
+        private void UpdateTimer_Tick()
+        {
+            label3.Text = "Temps écoulé : " + timer1.Interval / 1000 + " secondes";
         }
 
         private void ClicCase(Object sender, EventArgs e)
         {
             PictureBox caseClickee = (PictureBox)sender;
-            if (caseClickee.Tag.ToString() == "mine")
+            DialogResult ans;
+            if (caseClickee.Tag.ToString() != "revelee")
             {
-                caseClickee.Image = imageList1.Images[11];
-                MessageBox.Show("Vous avez perdu ! Ton Score: " + score.ToString());
-
+                if (caseClickee.Tag.ToString() == "mine")
+                {
+                    caseClickee.Image = imageList1.Images[11];
+                    label1.Text = caseClickee.Tag.ToString();
+                    ans = MessageBox.Show("Vous avez perdu ! Ton Score: " + score.ToString() + "\n Rejouer?", "Game over", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                    if (ans == DialogResult.Yes)
+                    {
+                        Application.Restart();
+                    }
+                    else
+                    {
+                        Application.Exit();
+                    }
+                }
+                else if (caseClickee.Tag.ToString() == "vide")
+                {
+                    caseClickee.Image = imageList1.Images[12];
+                    caseClickee.Tag = "revelee";
+                    score += 1;
+                    label2.Text = "Score: " + score.ToString();
+                }
+                string[] coordonnees = caseClickee.Tag.ToString().Split(',');
+                label1.Text = caseClickee.Tag.ToString();
             }
-            else if (caseClickee.Tag.ToString() == "vide")
-            {
-                caseClickee.Image = imageList1.Images[12];
-                score += 1;
-                label2.Text = "Score: " + score.ToString();
-            }
-            string[] coordonnees = caseClickee.Tag.ToString().Split(',');
-            label1.Text = caseClickee.Tag.ToString();
+            
         }
+
     }
 }
 

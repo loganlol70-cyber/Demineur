@@ -34,6 +34,8 @@
             label1 = new Label();
             imageList1 = new ImageList(components);
             label2 = new Label();
+            timer1 = new System.Windows.Forms.Timer(components);
+            label3 = new Label();
             SuspendLayout();
             // 
             // grillePanel
@@ -47,11 +49,13 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(490, 40);
+            label1.BackColor = SystemColors.ActiveCaptionText;
+            label1.ForeColor = SystemColors.ButtonHighlight;
+            label1.Location = new Point(490, 72);
             label1.Name = "label1";
-            label1.Size = new Size(50, 20);
+            label1.Size = new Size(143, 20);
             label1.TabIndex = 1;
-            label1.Text = "label1";
+            label1.Text = "Aucune case cliquée";
             // 
             // imageList1
             // 
@@ -75,17 +79,31 @@
             // label2
             // 
             label2.AutoSize = true;
+            label2.BackColor = SystemColors.ActiveCaptionText;
+            label2.ForeColor = SystemColors.MenuHighlight;
             label2.Location = new Point(490, 92);
             label2.Name = "label2";
             label2.Size = new Size(61, 20);
             label2.TabIndex = 2;
             label2.Text = "Score: 0";
             // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.BackColor = SystemColors.ActiveCaptionText;
+            label3.ForeColor = SystemColors.Info;
+            label3.Location = new Point(490, 52);
+            label3.Name = "label3";
+            label3.Size = new Size(59, 20);
+            label3.TabIndex = 3;
+            label3.Text = "Temps: ";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(grillePanel);
@@ -101,5 +119,7 @@
         private Label label1;
         private ImageList imageList1;
         private Label label2;
+        private System.Windows.Forms.Timer timer1;
+        private Label label3;
     }
 }
