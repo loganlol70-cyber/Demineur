@@ -7,7 +7,6 @@ namespace Demineur
         public Form1()
         {
             InitializeComponent();
-            UpdateTimer_Tick();
             CreerGrille();
         }
         private void CreerGrille()
@@ -43,11 +42,6 @@ namespace Demineur
                     grillePanel.Controls.Add(nouvelleCase);
                 }
             }
-        }
-
-        private void UpdateTimer_Tick()
-        {
-            label3.Text = "Temps écoulé : " + timer1.Interval / 1000 + " secondes";
         }
 
         private void ClicCase(Object sender, EventArgs e)
