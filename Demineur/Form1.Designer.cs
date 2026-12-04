@@ -53,9 +53,8 @@
             label1.ForeColor = SystemColors.ButtonHighlight;
             label1.Location = new Point(490, 72);
             label1.Name = "label1";
-            label1.Size = new Size(143, 20);
+            label1.Size = new Size(0, 20);
             label1.TabIndex = 1;
-            label1.Text = "Aucune case cliquée";
             // 
             // imageList1
             // 
@@ -81,7 +80,7 @@
             label2.AutoSize = true;
             label2.BackColor = SystemColors.ActiveCaptionText;
             label2.ForeColor = SystemColors.MenuHighlight;
-            label2.Location = new Point(490, 92);
+            label2.Location = new Point(490, 72);
             label2.Name = "label2";
             label2.Size = new Size(61, 20);
             label2.TabIndex = 2;
